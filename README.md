@@ -25,7 +25,7 @@ Production-grade Authentication and Identity Management microservice built with 
 | Cache and Queues | Redis 8, BullMQ, ioRedis |
 | Security and Auth | JWT (`jsonwebtoken`), Bcrypt, Helmet, HPP, Zod |
 | Observability | Winston, AsyncLocalStorage, Prometheus (`prom-client`), Grafana |
-| Testing and Benchmarks | Vitest (v8 coverage), Supertest, k6 |
+| Testing and Benchmarks | Vitest (v8 coverage), Fetch, k6 |
 
 ---
 

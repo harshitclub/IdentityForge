@@ -80,13 +80,15 @@ services:
   # Grafana (Visualization Dashboard)
   # -------------------------------------------------
   grafana:
-    image: grafana/grafana-oss:latest
+    image: grafana/grafana:latest-slim
     container_name: if_grafana
     restart: unless-stopped
     ports:
       - "3000:3000"
     volumes:
       - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
     depends_on:
       - prometheus
 

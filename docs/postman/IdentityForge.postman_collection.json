@@ -68,7 +68,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"firstName\":\"Harshit\",\r\n    \"lastName\":\"Kumar\",\r\n    \"email\":\"harshitclub@gmail.com\",\r\n    \"password\":\"Harshit@123\"\r\n}",
+              "raw": "{\r\n    \"firstName\":\"Alex\",\r\n    \"lastName\":\"Doe\",\r\n    \"email\":\"user@example.com\",\r\n    \"password\":\"Password@123\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -88,7 +88,7 @@
                 }
               ]
             },
-            "description": "# Signup\n\nCreates a new user account.\n\nA verification email is automatically sent after successful registration.\n\n---\n\n## Endpoint\n\nPOST /auth/signup\n\n---\n\n## Authentication\n\nNot Required\n\n---\n\n## Request Body\n\n``` json\n{\n    \"firstName\":\"Harshit\",\n    \"lastName\":\"Kumar\",\n    \"email\":\"harshit@example.com\",\n    \"password\":\"Harshit@123\"\n}\n\n ```\n\n---\n\n## Success Response\n\n201 Created\n\n``` json\n{\n    \"success\":true,\n    \"message\":\"Account created successfully. Please verify your email.\",\n    \"data\":{}\n}\n\n ```\n\n---\n\n## Possible Errors\n\n400 Validation Error\n\n409 Email Already Exists\n\n500 Internal Server Error\n\n---\n\n## Notes\n\nPassword is securely hashed.\n\nA verification token is generated.\n\nVerification email is queued using BullMQ.\n\nUser cannot login until email verification is completed."
+            "description": "# Signup\n\nCreates a new user account.\n\nA verification email is automatically sent after successful registration.\n\n---\n\n## Endpoint\n\nPOST /auth/signup\n\n---\n\n## Authentication\n\nNot Required\n\n---\n\n## Request Body\n\n``` json\n{\n    \"firstName\":\"Alex\",\n    \"lastName\":\"Doe\",\n    \"email\":\"user@example.com\",\n    \"password\":\"Password@123\"\n}\n\n ```\n\n---\n\n## Success Response\n\n201 Created\n\n``` json\n{\n    \"success\":true,\n    \"message\":\"Account created successfully. Please verify your email.\",\n    \"data\":{}\n}\n\n ```\n\n---\n\n## Possible Errors\n\n400 Validation Error\n\n409 Email Already Exists\n\n500 Internal Server Error\n\n---\n\n## Notes\n\nPassword is securely hashed.\n\nA verification token is generated.\n\nVerification email is queued using BullMQ.\n\nUser cannot login until email verification is completed."
           },
           "response": []
         },
@@ -159,7 +159,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\":\"harshitclub@gmail.com\",\r\n    \"password\":\"Harshit@123\"\r\n}",
+              "raw": "{\r\n    \"email\":\"user@example.com\",\r\n    \"password\":\"Password@123\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -171,7 +171,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["auth", "login"]
             },
-            "description": "# Login\n\nAuthenticates an existing user.\n\nCreates a new authenticated session.\n\n---\n\n## Endpoint\n\nPOST /auth/login\n\n---\n\n## Authentication\n\nNot Required\n\n---\n\n## Request Body\n\n``` json\n{\n    \"email\":\"harshit@example.com\",\n    \"password\":\"Harshit@123\"\n}\n\n ```\n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\":true,\n    \"message\":\"Login successful.\",\n    \"data\":{\n        \"id\":\"...\",\n        \"email\":\"...\",\n        \"firstName\":\"...\",\n        \"lastName\":\"...\",\n        \"username\":\"...\",\n        \"role\":\"USER\"\n    }\n}\n\n ```\n\n---\n\n## Cookies\n\nif_accessToken\n\nif_refreshToken\n\nAutomatically stored by Postman.\n\n---\n\n## Possible Errors\n\n401 Invalid Credentials\n\n403 Account Locked\n\n403 Deleted Account\n\n500 Internal Server Error\n\n---\n\n## Notes\n\nCreates a new session.\n\nStores refresh token inside database.\n\nResets failed login attempts.\n\nUpdates last login timestamp.\n\nReturns authenticated user information."
+            "description": "# Login\n\nAuthenticates an existing user.\n\nCreates a new authenticated session.\n\n---\n\n## Endpoint\n\nPOST /auth/login\n\n---\n\n## Authentication\n\nNot Required\n\n---\n\n## Request Body\n\n``` json\n{\n    \"email\":\"user@example.com\",\n    \"password\":\"Password@123\"\n}\n\n ```\n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\":true,\n    \"message\":\"Login successful.\",\n    \"data\":{\n        \"id\":\"...\",\n        \"email\":\"...\",\n        \"firstName\":\"...\",\n        \"lastName\":\"...\",\n        \"username\":\"...\",\n        \"role\":\"USER\"\n    }\n}\n\n ```\n\n---\n\n## Cookies\n\nif_accessToken\n\nif_refreshToken\n\nAutomatically stored by Postman.\n\n---\n\n## Possible Errors\n\n401 Invalid Credentials\n\n403 Account Locked\n\n403 Deleted Account\n\n500 Internal Server Error\n\n---\n\n## Notes\n\nCreates a new session.\n\nStores refresh token inside database.\n\nResets failed login attempts.\n\nUpdates last login timestamp.\n\nReturns authenticated user information."
           },
           "response": []
         },
@@ -336,13 +336,13 @@
               "raw": ""
             },
             "url": {
-              "raw": "{{baseUrl}}/auth/verify-email?token=318c580ec2be37b10268d491b66633c2637865883a4b7da999b8427ccd5cc5c8",
+              "raw": "{{baseUrl}}/auth/verify-email?token={{verificationToken}}",
               "host": ["{{baseUrl}}"],
               "path": ["auth", "verify-email"],
               "query": [
                 {
                   "key": "token",
-                  "value": "318c580ec2be37b10268d491b66633c2637865883a4b7da999b8427ccd5cc5c8"
+                  "value": "{{verificationToken}}"
                 }
               ]
             },
@@ -447,7 +447,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\":\"gautamharshit41@gmail.com\"\r\n}",
+              "raw": "{\r\n    \"email\":\"user@example.com\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -459,7 +459,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["auth", "forgot-password"]
             },
-            "description": "# Forgot Password\n\nGenerates a secure password reset token and sends a password reset email to the user.\n\nFor security reasons, this endpoint always returns a success response, even if the email address does not exist.\n\n---\n\n## Endpoint\n\nPOST /auth/forgot-password\n\n---\n\n## Authentication\n\nNot Required\n\n---\n\n## Request Body\n\n``` json\n{\n    \"email\": \"harshit@example.com\"\n}\n\n ```\n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\": true,\n    \"message\": \"If an account with this email exists, a password reset link has been sent.\"\n}\n\n ```\n\n---\n\n## Possible Errors\n\n400 Validation Error\n\n500 Internal Server Error\n\n---\n\n## Security\n\nThis endpoint prevents user enumeration.\n\nWhether the email exists or not, the API returns the same success response.\n\nAttackers cannot determine whether an account exists.\n\n---\n\n## Notes\n\nAny previous unused password reset tokens are deleted.\n\nA new secure password reset token is generated.\n\nOnly the hashed token is stored in the database.\n\nA password reset email is queued using BullMQ."
+            "description": "# Forgot Password\n\nGenerates a secure password reset token and sends a password reset email to the user.\n\nFor security reasons, this endpoint always returns a success response, even if the email address does not exist.\n\n---\n\n## Endpoint\n\nPOST /auth/forgot-password\n\n---\n\n## Authentication\n\nNot Required\n\n---\n\n## Request Body\n\n``` json\n{\n    \"email\": \"user@example.com\"\n}\n\n ```\n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\": true,\n    \"message\": \"If an account with this email exists, a password reset link has been sent.\"\n}\n\n ```\n\n---\n\n## Possible Errors\n\n400 Validation Error\n\n500 Internal Server Error\n\n---\n\n## Security\n\nThis endpoint prevents user enumeration.\n\nWhether the email exists or not, the API returns the same success response.\n\nAttackers cannot determine whether an account exists.\n\n---\n\n## Notes\n\nAny previous unused password reset tokens are deleted.\n\nA new secure password reset token is generated.\n\nOnly the hashed token is stored in the database.\n\nA password reset email is queued using BullMQ."
           },
           "response": []
         },
@@ -505,7 +505,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"newPassword\":\"Harshit@7505\"\r\n}",
+              "raw": "{\r\n    \"newPassword\":\"NewPassword@123\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -513,13 +513,13 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/auth/reset-password?token=33636a3b4db2e653db328b698906c1768f3efdf25c967eac29bd699494c31148",
+              "raw": "{{baseUrl}}/auth/reset-password?token={{resetToken}}",
               "host": ["{{baseUrl}}"],
               "path": ["auth", "reset-password"],
               "query": [
                 {
                   "key": "token",
-                  "value": "33636a3b4db2e653db328b698906c1768f3efdf25c967eac29bd699494c31148"
+                  "value": "{{resetToken}}"
                 }
               ]
             },
@@ -569,7 +569,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"currentPassword\":\"Harshit@7505\",\r\n    \"newPassword\":\"Harshit@123\"\r\n}",
+              "raw": "{\r\n    \"currentPassword\":\"Password@123\",\r\n    \"newPassword\":\"NewPassword@123\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -646,10 +646,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"email\":\"harshitclub@gmail.com\",\r\n    \"password\":\"Harshit@123\"\r\n}"
-            },
             "url": {
               "raw": "{{baseUrl}}/auth/me",
               "host": ["{{baseUrl}}"],
@@ -699,10 +695,6 @@
           "request": {
             "method": "POST",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"email\":\"harshitclub@gmail.com\",\r\n    \"password\":\"Harshit@123\"\r\n}"
-            },
             "url": {
               "raw": "{{baseUrl}}/auth/revoke-all-sessions",
               "host": ["{{baseUrl}}"],
@@ -791,7 +783,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["users", "profile"]
             },
-            "description": "# Update Profile\n\nUpdates the authenticated user's profile information.\n\nOnly the fields provided in the request body are updated.\n\n---\n\n## Endpoint\n\nPATCH /users/profile\n\n---\n\n## Authentication\n\nRequired\n\nHttpOnly Authentication Cookies\n\n---\n\n## Request Body\n\n``` json\n{\n    \"firstName\": \"Harshit\",\n    \"lastName\": \"Kumar\",\n    \"username\": \"harshitdev\"\n}\n\n ```\n\nAll fields are optional.\n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\": true,\n    \"message\": \"Profile updated successfully.\",\n    \"data\": {\n        \"id\": \"...\",\n        \"firstName\": \"...\",\n        \"lastName\": \"...\",\n        \"username\": \"...\",\n        \"email\": \"...\",\n        \"avatarUrl\": null,\n        \"role\": \"USER\",\n        \"status\": \"ACTIVE\",\n        \"isEmailVerified\": true,\n        \"updatedAt\": \"...\"\n    }\n}\n\n ```\n\n---\n\n## Possible Errors\n\n400 Validation Error\n\n401 Unauthorized\n\n404 User Not Found\n\n409 Username Already Taken\n\n500 Internal Server Error\n\n---\n\n## Notes\n\nOnly supplied fields are updated.\n\nUsername must be unique.\n\nRedis cached profile is automatically invalidated.\n\nEmail cannot be updated using this endpoint."
+            "description": "# Update Profile\n\nUpdates the authenticated user's profile information.\n\nOnly the fields provided in the request body are updated.\n\n---\n\n## Endpoint\n\nPATCH /users/profile\n\n---\n\n## Authentication\n\nRequired\n\nHttpOnly Authentication Cookies\n\n---\n\n## Request Body\n\n``` json\n{\n    \"firstName\": \"Alex\",\n    \"lastName\": \"Doe\",\n    \"username\": \"alexdoe\"\n}\n\n ```\n\nAll fields are optional.\n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\": true,\n    \"message\": \"Profile updated successfully.\",\n    \"data\": {\n        \"id\": \"...\",\n        \"firstName\": \"...\",\n        \"lastName\": \"...\",\n        \"username\": \"...\",\n        \"email\": \"...\",\n        \"avatarUrl\": null,\n        \"role\": \"USER\",\n        \"status\": \"ACTIVE\",\n        \"isEmailVerified\": true,\n        \"updatedAt\": \"...\"\n    }\n}\n\n ```\n\n---\n\n## Possible Errors\n\n400 Validation Error\n\n401 Unauthorized\n\n404 User Not Found\n\n409 Username Already Taken\n\n500 Internal Server Error\n\n---\n\n## Notes\n\nOnly supplied fields are updated.\n\nUsername must be unique.\n\nRedis cached profile is automatically invalidated.\n\nEmail cannot be updated using this endpoint."
           },
           "response": []
         },
@@ -956,9 +948,9 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/users/sessions/cmrt2evxu000074la30bf4bdo",
+              "raw": "{{baseUrl}}/users/sessions/{{sessionId}}",
               "host": ["{{baseUrl}}"],
-              "path": ["users", "sessions", "cmrt2evxu000074la30bf4bdo"]
+              "path": ["users", "sessions", "{{sessionId}}"]
             },
             "description": "# Revoke Session\n\nTerminates a specific session belonging to the authenticated user.\n\nThis endpoint allows users to logout from individual devices without affecting the current session.\n\n---\n\n## Endpoint\n\nDELETE /users/sessions/:sessionId\n\n---\n\n## Authentication\n\nRequired\n\nHttpOnly Authentication Cookies\n\n---\n\n## Path Parameters\n\n| Parameter | Description |\n| --- | --- |\n| sessionId | Session identifier |\n\nExample\n\nDELETE /users/sessions/cmrah4ttq0000zwlamscdmjwm\n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\": true,\n    \"message\": \"Session revoked successfully.\"\n}\n\n ```\n\n---\n\n## Possible Errors\n\n401 Unauthorized\n\n403 Forbidden\n\n404 Session Not Found\n\n400 Current Session Cannot Be Revoked\n\n500 Internal Server Error\n\n---\n\n## Security\n\nUsers cannot revoke sessions belonging to another user.\n\nThe current session cannot be revoked individually.\n\n---\n\n## Notes\n\nDeletes the selected session.\n\nAssociated refresh tokens are automatically removed through database cascade rules.\n\nOther active sessions remain unaffected.\n\nTo logout from every device, use the **Revoke All Sessions** endpoint instead."
           },
@@ -1120,9 +1112,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/admin/users/cmrszxlzz0000zola1vuaemx5",
+              "raw": "{{baseUrl}}/admin/users/{{userId}}",
               "host": ["{{baseUrl}}"],
-              "path": ["admin", "users", "cmrszxlzz0000zola1vuaemx5"]
+              "path": ["admin", "users", "{{userId}}"]
             },
             "description": "# Get User By ID\n\nReturns detailed information for a specific user.\n\n---\n\n## Endpoint\n\nGET /admin/users/:id\n\n---\n\n## Authentication\n\nRequired\n\nAdministrator Access\n\n---\n\n## Path Parameters\n\n| Parameter | Description |\n| --- | --- |\n| id | User Identifier |\n\nExample\n\nGET /admin/users/cmrddevje0000tkla718m2w4q\n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\": true,\n    \"message\": \"User fetched successfully.\",\n    \"data\": {\n        \"id\": \"...\",\n        \"firstName\": \"...\",\n        \"lastName\": \"...\",\n        \"email\": \"...\",\n        \"role\": \"USER\",\n        \"status\": \"ACTIVE\",\n        \"isEmailVerified\": true,\n        \"createdAt\": \"...\",\n        \"updatedAt\": \"...\"\n    },\n    \"cached\": false\n}\n\n ```\n\n---\n\n## Possible Errors\n\n401 Unauthorized\n\n403 Forbidden\n\n404 User Not Found\n\n500 Internal Server Error\n\n---\n\n## Notes\n\nChecks Redis before querying the database.\n\nStores the user in Redis after a cache miss.\n\nReturns only administrative user information."
           },
@@ -1197,9 +1189,9 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/admin/users/cmrszxlzz0000zola1vuaemx5/role",
+              "raw": "{{baseUrl}}/admin/users/{{userId}}/role",
               "host": ["{{baseUrl}}"],
-              "path": ["admin", "users", "cmrszxlzz0000zola1vuaemx5", "role"]
+              "path": ["admin", "users", "{{userId}}", "role"]
             },
             "description": "# Update User Role\n\nUpdates the role assigned to a user.\n\n---\n\n## Endpoint\n\nPATCH /admin/users/:id/role\n\n---\n\n## Authentication\n\nRequired\n\nAdministrator Access\n\n---\n\n## Path Parameters\n\n| Parameter | Description |\n| --- | --- |\n| id | User Identifier |\n\n---\n\n## Request Body\n\n``` json\n{\n    \"role\": \"ADMIN\"\n}\n\n ```\n\nSupported Roles\n\n- USER\n    \n- ADMIN\n    \n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\": true,\n    \"message\": \"User role updated successfully.\",\n    \"data\": {\n        \"id\": \"...\",\n        \"email\": \"...\",\n        \"role\": \"ADMIN\",\n        \"status\": \"ACTIVE\"\n    }\n}\n\n ```\n\n---\n\n## Possible Errors\n\n401 Unauthorized\n\n403 Forbidden\n\n404 User Not Found\n\n400 User Already Has This Role\n\n500 Internal Server Error\n\n---\n\n## Notes\n\nOnly administrators can update roles.\n\nRedis cache for the user is cleared.\n\nPaginated user caches are also invalidated automatically."
           },
@@ -1274,11 +1266,11 @@
               }
             },
             "url": {
-              "raw": "{{baseUrl}}/admin/users/cmrszxlzz0000zola1vuaemx5/status",
+              "raw": "{{baseUrl}}/admin/users/{{userId}}/status",
               "host": ["{{baseUrl}}"],
-              "path": ["admin", "users", "cmrszxlzz0000zola1vuaemx5", "status"]
+              "path": ["admin", "users", "{{userId}}", "status"]
             },
-            "description": "# Update User Status\n\nUpdates the account status of a user.\n\n---\n\n## Endpoint\n\nPATCH /admin/users/:id/status\n\n---\n\n## Authentication\n\nRequired\n\nAdministrator Access\n\n---\n\n## Path Parameters\n\n| Parameter | Description |\n| --- | --- |\n| id | User Identifier |\n\n---\n\n## Request Body\n\n``` json\n{\n    \"status\": \"ACTIVE\"\n}\n\n ```\n\nSupported Statuses\n\n- ACTIVE\n    \n- INACTIVE\n    \n- SUSPENDED\n    \n- DELETED\n    \n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\": true,\n    \"message\": \"User status updated successfully.\",\n    \"data\": {\n        \"id\": \"...\",\n        \"email\": \"...\",\n        \"status\": \"ACTIVE\"\n    }\n}\n\n ```\n\n---\n\n## Possible Errors\n\n401 Unauthorized\n\n403 Forbidden\n\n404 User Not Found\n\n400 User Already Has This Status\n\n500 Internal Server Error\n\n---\n\n## Notes\n\nUpdates the account status.\n\nClears Redis cache for the affected user.\n\nInvalidates all cached paginated user lists."
+            "description": "# Update User Status\n\nUpdates the account status of a user.\n\n---\n\n## Endpoint\n\nPATCH /admin/users/:id/status\n\n---\n\n## Authentication\n\nRequired\n\nAdministrator Access\n\n---\n\n## Path Parameters\n\n| Parameter | Description |\n| --- | --- |\n| id | User Identifier |\n\n---\n\n## Request Body\n\n``` json\n{\n    \"status\": \"ACTIVE\"\n}\n\n ```\n\nSupported Statuses\n\n- ACTIVE\n    \n- SUSPENDED\n    \n- BANNED\n    \n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\": true,\n    \"message\": \"User status updated successfully.\",\n    \"data\": {\n        \"id\": \"...\",\n        \"email\": \"...\",\n        \"status\": \"ACTIVE\"\n    }\n}\n\n ```\n\n---\n\n## Possible Errors\n\n401 Unauthorized\n\n403 Forbidden\n\n404 User Not Found\n\n400 User Already Has This Status\n\n500 Internal Server Error\n\n---\n\n## Notes\n\nUpdates the account status.\n\nClears Redis cache for the affected user.\n\nInvalidates all cached paginated user lists."
           },
           "response": []
         },
@@ -1323,9 +1315,9 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/admin/users/cmrszxlzz0000zola1vuaemx5",
+              "raw": "{{baseUrl}}/admin/users/{{userId}}",
               "host": ["{{baseUrl}}"],
-              "path": ["admin", "users", "cmrszxlzz0000zola1vuaemx5"]
+              "path": ["admin", "users", "{{userId}}"]
             },
             "description": "# Delete User\n\nMarks a user account as deleted.\n\nThis endpoint performs a logical deletion by updating the user's status instead of permanently removing the database record.\n\n---\n\n## Endpoint\n\nDELETE /admin/users/:id\n\n---\n\n## Authentication\n\nRequired\n\nAdministrator Access\n\n---\n\n## Path Parameters\n\n| Parameter | Description |\n| --- | --- |\n| id | User Identifier |\n\n---\n\n## Success Response\n\n200 OK\n\n``` json\n{\n    \"success\": true,\n    \"message\": \"User deleted successfully.\"\n}\n\n ```\n\n---\n\n## Possible Errors\n\n401 Unauthorized\n\n403 Forbidden\n\n404 User Not Found\n\n400 User Already Deleted\n\n500 Internal Server Error\n\n---\n\n## Notes\n\nThe user record remains in the database.\n\nThe user's status is changed to DELETED.\n\nRedis cache is cleared.\n\nAll cached user list responses are invalidated."
           },
